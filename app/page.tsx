@@ -1,3 +1,4 @@
+import ProjectGallery from "./ProjectGallery";
 const skills = [
   [
     "01",
@@ -222,27 +223,24 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <section id="projetos" className="section">
-          <p className="eyebrow">05 / PROJETOS</p>
-          <h2>Próximos desafios técnicos.</h2>
-          <p className="bodycopy">
-            Áreas de interesse para futuros projetos e laboratórios. Esta secção
-            será atualizada com trabalhos documentados.
-          </p>
-          <div className="cards">
-            {[
-              "Laboratório de redes",
-              "Administração de sistemas",
-              "Laboratório de cibersegurança",
-            ].map((t) => (
-              <article className="panel" key={t}>
-                <p className="index">PLANEADO</p>
-                <h3>{t}</h3>
-                <p>Projeto a desenvolver e documentar.</p>
-              </article>
-            ))}
-          </div>
-        </section>
+        
+<section id="projetos" className="section">
+  <p className="eyebrow">
+    05 / PROJETOS E LABORATÓRIOS
+  </p>
+
+  <h2>Da teoria à prática.</h2>
+
+  <p className="bodycopy">
+    Projetos e laboratórios técnicos desenvolvidos em
+    ambientes empresariais simulados, onde aplico os
+    meus conhecimentos em suporte informático, redes,
+    administração de sistemas e cibersegurança.
+  </p>
+
+  <ProjectGallery />
+</section>
+
         <section id="contacto" className="section contact">
           <p className="eyebrow">06 / CONTACTO</p>
           <h2>Vamos trabalhar juntos?</h2>
