@@ -8,6 +8,7 @@ const categories = [
   "Redes de computadores",
   "Administração de sistemas",
   "Cibersegurança",
+  "Base de dados",
 ];
 
 const projects = [
@@ -70,6 +71,21 @@ const projects = [
       },
     ],
     github: "https://github.com/MiguelDeep/BBytes-Enterprise-IT-Lab-",
+  },
+  {
+    id: "02",
+    title: "base dados",
+    categories: ["Base de dados"],
+    status: "Concluido",
+    description: "Descrição do projeto de base de dados.",
+    technologies: ["SQL", "PostgreSQL", "Modelagem de dados"],
+    images: [
+      {
+        src: "/projetos/bbytes/SGH_Modelo_Relacional.png",
+        alt: "Criação do modelo relacional do Sistema de Gestão Hospitalar (SGH) com base no modelo entidade-relacionamento",
+      },
+    ],
+    github: "https://github.com/MiguelDeep/db-Hospital-Geral",
   },
 ];
 
@@ -144,42 +160,45 @@ function ProjectCard({ project }: { project: Project }) {
             {image.alt}
           </p>
 
-          <div
-            className="gallery-thumbnails"
-            role="group"
-            aria-label="Miniaturas do projeto"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 64px), 1fr))",
-              gap: "8px",
-            }}
-          >
-            {project.images.map((thumbnail, index) => (
-              <button
-                type="button"
-                key={thumbnail.src}
-                className={`gallery-thumbnail ${currentImage === index ? "active" : ""}`}
-                onClick={() => setCurrentImage(index)}
-                aria-label={`Imagem ${index + 1} de ${total} — ${thumbnail.alt}`}
-                aria-pressed={currentImage === index}
-                style={{
-                  position: "relative",
-                  width: "100%",
-                  height: "auto",
-                  minHeight: "44px",
-                  aspectRatio: "16 / 9",
-                }}
-              >
-                <Image
-                  src={thumbnail.src}
-                  alt=""
-                  fill
-                  sizes="100px"
-                  style={{ objectFit: "cover" }}
-                />
-              </button>
-            ))}
-          </div>
+          {total > 1 && (
+            <div
+              className="gallery-thumbnails"
+              role="group"
+              aria-label="Miniaturas do projeto"
+              style={{
+                display: "grid",
+                gridTemplateColumns:
+                  "repeat(auto-fit, minmax(min(100%, 64px), 1fr))",
+                gap: "8px",
+              }}
+            >
+              {project.images.map((thumbnail, index) => (
+                <button
+                  type="button"
+                  key={thumbnail.src}
+                  className={`gallery-thumbnail ${currentImage === index ? "active" : ""}`}
+                  onClick={() => setCurrentImage(index)}
+                  aria-label={`Imagem ${index + 1} de ${total} — ${thumbnail.alt}`}
+                  aria-pressed={currentImage === index}
+                  style={{
+                    position: "relative",
+                    width: "100%",
+                    height: "auto",
+                    minHeight: "44px",
+                    aspectRatio: "16 / 9",
+                  }}
+                >
+                  <Image
+                    src={thumbnail.src}
+                    alt=""
+                    fill
+                    sizes="100px"
+                    style={{ objectFit: "cover" }}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </>
       )}
 
@@ -198,14 +217,16 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        <a
-          className="secondary project-link"
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Consultar projeto no GitHub ↗
-        </a>
+        {project.github && (
+          <a
+            className="secondary project-link"
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar projeto no GitHub ↗
+          </a>
+        )}
       </div>
     </article>
   );
